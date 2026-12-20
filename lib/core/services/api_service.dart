@@ -4,16 +4,16 @@ import 'package:http/http.dart' as http;
 import '../models/listing_model.dart';
 
 class ApiService {
-  // FastAPI server manzili (Vebda jonli Vercel backend, dasturiy rejimda localhost)
-  static String get baseUrl {
-    if (kIsWeb && !kDebugMode) {
-      return 'https://instant-perseus-m6bzsd4.tmp.now/api';
-    }
-    return 'http://127.0.0.1:8000/api';
-  }
+  // Global maxsus backend manzili (agar o'z FastAPI/Node serveringiz bo'lsa shu yerga yoziladi)
+  static const String productionApiUrl = '';
+
+  static bool get isConfigured => productionApiUrl.isNotEmpty;
+
+  static String get baseUrl => productionApiUrl;
 
   // Serverdagi barcha e'lonlarni yuklab olish
   static Future<List<Listing>> fetchListings() async {
+    if (!isConfigured) return [];
     try {
       final response = await http
           .get(Uri.parse('$baseUrl/listings'))
@@ -67,6 +67,7 @@ class ApiService {
 
   // Yangi e'lonni serverga saqlash
   static Future<bool> createListing(Listing listing) async {
+    if (!isConfigured) return false;
     try {
       final response = await http
           .post(

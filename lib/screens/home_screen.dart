@@ -12,6 +12,7 @@ import '../widgets/listing_card.dart';
 import '../widgets/neon_app_bar_header.dart';
 import '../widgets/trust_banner.dart';
 import '../widgets/voldog_hero_banner.dart';
+import '../widgets/customer_reviews_section.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -66,16 +67,16 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (ctx) {
         return Container(
           decoration: const BoxDecoration(
-            color: Color(0xFF0F172A),
+            color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             border: Border(
-              top: BorderSide(color: Color(0xFF00F0FF), width: 1.2),
+              top: BorderSide(color: Color(0xFF2563EB), width: 1.5),
             ),
             boxShadow: [
               BoxShadow(
-                color: Color(0x3300F0FF),
-                blurRadius: 20,
-                offset: Offset(0, -3),
+                color: Color(0x1F2563EB),
+                blurRadius: 24,
+                offset: Offset(0, -4),
               ),
             ],
           ),
@@ -93,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     height: 4,
                     width: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF334155),
+                      color: const Color(0xFFBFDBFE),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -106,14 +107,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         const Row(
                           children: [
                             Icon(Icons.location_on_rounded,
-                                color: Color(0xFF00F0FF), size: 22),
+                                color: Color(0xFF2563EB), size: 22),
                             SizedBox(width: 8),
                             Text(
                               'Hududni tanlang',
                               style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                                color: Color(0xFF0F172A),
                               ),
                             ),
                           ],
@@ -128,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: const Text(
                               'Tozalash',
                               style: TextStyle(
-                                color: Color(0xFF00F0FF),
+                                color: Color(0xFF2563EB),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -136,7 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
-                  const Divider(color: Color(0xFF1E293B), height: 1),
+                  const Divider(color: Color(0xFFF1F5F9), height: 1),
                   Expanded(
                     child: ListView.builder(
                       controller: scrollController,
@@ -150,13 +151,12 @@ class _HomeScreenState extends State<HomeScreen> {
                               horizontal: 12, vertical: 2),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? const Color(0xFF082F49)
+                                ? const Color(0xFFEFF6FF)
                                 : Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
                             border: isSelected
                                 ? Border.all(
-                                    color: const Color(0xFF00F0FF)
-                                        .withValues(alpha: 0.5),
+                                    color: const Color(0xFF2563EB),
                                   )
                                 : null,
                           ),
@@ -168,13 +168,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ? FontWeight.w700
                                     : FontWeight.normal,
                                 color: isSelected
-                                    ? const Color(0xFF00F0FF)
-                                    : Colors.white,
+                                    ? const Color(0xFF1D4ED8)
+                                    : const Color(0xFF0F172A),
                               ),
                             ),
                             trailing: isSelected
                                 ? const Icon(Icons.check_circle_rounded,
-                                    color: Color(0xFF00F0FF))
+                                    color: Color(0xFF2563EB))
                                 : null,
                             onTap: () {
                               provider.selectLocation(regionId: region.id);
@@ -202,6 +202,12 @@ class _HomeScreenState extends State<HomeScreen> {
         return '🐓';
       case 3:
         return '🐑';
+      case 4:
+        return '🌾';
+      case 5:
+        return '🩺';
+      case 6:
+        return '🎾';
       default:
         return '🌟';
     }
@@ -226,8 +232,8 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     final quickFilters = [
-      {'id': 'all', 'label': 'Barchasi', 'emoji': '🌟'},
-      {'id': 'featured', 'label': 'Hafta tanlovi', 'emoji': '🔥'},
+      {'id': 'all', 'label': 'Hammasi', 'emoji': '✨'},
+      {'id': 'featured', 'label': 'Hafta tanlovi', 'emoji': '⭐'},
       {'id': 'newest', 'label': 'Yangi e\'lonlar', 'emoji': '⚡'},
       {'id': 'passport', 'label': 'Pasportli', 'emoji': '🩺'},
       {'id': 'vaccinated', 'label': 'Emlangan', 'emoji': '💉'},
@@ -242,28 +248,28 @@ class _HomeScreenState extends State<HomeScreen> {
             // 1. Yuqori qavatdagi Animatsion Neon Animals-uz Header
             const NeonAppBarHeader(),
 
-            // 2. Qidiruv va Hudud tanlash kapsulasi (Och Bardo & Oq Fon)
+            // 2. Qidiruv va Hudud tanlash zamonaviy integratsiyalashgan kapsulasi (Airbnb / Modern Marketplace uslubi)
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 6, 14, 4),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: const Color(0xFFFECDD3),
-                          width: 1.1,
-                        ),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x0CBE123C),
-                            blurRadius: 12,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                      ),
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: const Color(0xFFE2E8F0),
+                    width: 1.2,
+                  ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x0A0F172A),
+                      blurRadius: 16,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
                       child: TextField(
                         controller: _searchController,
                         style: const TextStyle(
@@ -280,7 +286,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           prefixIcon: const Icon(
                             Icons.search_rounded,
-                            color: Color(0xFFBE123C),
+                            color: Color(0xFF2563EB),
                             size: 21,
                           ),
                           suffixIcon: _searchController.text.isNotEmpty
@@ -302,64 +308,62 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
 
-                  // Hududni tanlash kapsulasi
-                  GestureDetector(
-                    onTap: () => _showLocationFilterModal(context),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 11, vertical: 12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFF1F2),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: const Color(0xFFFECDD3),
-                          width: 1.1,
+                    // O'rtadagi ingichka ajratuvchi chiziq
+                    Container(
+                      height: 26,
+                      width: 1.1,
+                      color: const Color(0xFFE2E8F0),
+                    ),
+
+                    // Hududni tanlash tugmasi (Kapsula ichida uyg'un)
+                    Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: const BorderRadius.horizontal(
+                            right: Radius.circular(18)),
+                        onTap: () => _showLocationFilterModal(context),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 11),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.location_on_rounded,
+                                size: 16,
+                                color: Color(0xFF2563EB),
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                locationLabel.length > 12
+                                    ? '${locationLabel.substring(0, 11)}...'
+                                    : locationLabel,
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF1D4ED8),
+                                ),
+                              ),
+                              const SizedBox(width: 3),
+                              const Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                size: 15,
+                                color: Color(0xFF2563EB),
+                              ),
+                            ],
+                          ),
                         ),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x0ABE123C),
-                            blurRadius: 8,
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.location_on_rounded,
-                            size: 16,
-                            color: Color(0xFFBE123C),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            locationLabel.length > 10
-                                ? '${locationLabel.substring(0, 9)}...'
-                                : locationLabel,
-                            style: const TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFFBE123C),
-                            ),
-                          ),
-                          const Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            size: 14,
-                            color: Color(0xFFBE123C),
-                          ),
-                        ],
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
-            // 3. Och Bardo Toifalar (Barchasi, Uy hayvonlari, Parrandalar...)
+            // 3. Vizual Ikonkali Zamonaviy Toifalar Bloki (Airbnb / Uzum uslubi)
             SizedBox(
-              height: 44,
+              height: 84,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -373,67 +377,82 @@ class _HomeScreenState extends State<HomeScreen> {
                   final label =
                       isAll ? 'Barchasi' : _categories[index - 1].nameUz;
                   final catId = isAll ? null : _categories[index - 1].id;
+                  final emoji = _getCategoryEmoji(catId);
 
                   return Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.only(right: 9),
                     child: GestureDetector(
                       onTap: () => provider.selectCategory(catId),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 180),
+                        width: 102,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
+                            horizontal: 6, vertical: 8),
                         decoration: BoxDecoration(
                           gradient: isSelected
                               ? const LinearGradient(
                                   colors: [
-                                    Color(0xFFBE123C),
-                                    Color(0xFFFB7185),
+                                    Color(0xFF2563EB),
+                                    Color(0xFF1D4ED8),
                                   ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
                                 )
                               : null,
-                          color: isSelected ? null : const Color(0xFFFFF1F2),
-                          borderRadius: BorderRadius.circular(24),
+                          color: isSelected ? null : Colors.white,
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isSelected
                                 ? Colors.transparent
-                                : const Color(0xFFFECDD3),
+                                : const Color(0xFFE2E8F0),
+                            width: isSelected ? 1.5 : 1.0,
                           ),
                           boxShadow: isSelected
                               ? const [
                                   BoxShadow(
-                                    color: Color(0x33BE123C),
+                                    color: Color(0x332563EB),
                                     blurRadius: 10,
-                                    offset: Offset(0, 2),
+                                    offset: Offset(0, 3),
                                   ),
                                 ]
-                              : null,
+                              : const [
+                                  BoxShadow(
+                                    color: Color(0x060F172A),
+                                    blurRadius: 6,
+                                    offset: Offset(0, 2),
+                                  ),
+                                ],
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
-                              _getCategoryEmoji(catId),
-                              style: const TextStyle(fontSize: 13),
+                            Container(
+                              padding: const EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? Colors.white.withValues(alpha: 0.22)
+                                    : const Color(0xFFF1F5F9),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                emoji,
+                                style: const TextStyle(fontSize: 17),
+                              ),
                             ),
-                            const SizedBox(width: 6),
+                            const SizedBox(height: 5),
                             Text(
                               label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: isSelected
                                     ? Colors.white
-                                    : const Color(0xFFBE123C),
+                                    : const Color(0xFF0F172A),
                                 fontWeight: isSelected
                                     ? FontWeight.w900
                                     : FontWeight.w700,
-                                fontSize: 12.5,
-                                shadows: isSelected
-                                    ? const [
-                                        Shadow(
-                                          color: Color(0xFF881337),
-                                          blurRadius: 4,
-                                        ),
-                                      ]
-                                    : null,
+                                fontSize: 11.5,
                               ),
                             ),
                           ],
@@ -444,7 +463,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
 
             // 4. Tezkor Filtrlar lentasi
             SizedBox(
@@ -462,22 +481,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       onTap: () => provider.setQuickFilter(qf['id'] as String),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
+                            horizontal: 11, vertical: 5),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? const Color(0xFFBE123C)
+                              ? const Color(0xFF2563EB)
                               : Colors.white,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
                             color: isSelected
-                                ? const Color(0xFFBE123C)
-                                : const Color(0xFFFECDD3),
+                                ? const Color(0xFF2563EB)
+                                : const Color(0xFFE2E8F0),
                             width: 0.9,
                           ),
                           boxShadow: isSelected
                               ? const [
                                   BoxShadow(
-                                    color: Color(0x29BE123C),
+                                    color: Color(0x242563EB),
                                     blurRadius: 6,
                                   ),
                                 ]
@@ -498,7 +517,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     : FontWeight.w600,
                                 color: isSelected
                                     ? Colors.white
-                                    : const Color(0xFF64748B),
+                                    : const Color(0xFF475569),
                               ),
                             ),
                           ],
@@ -548,7 +567,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         // E'lonlar Sarlovhasi va Sanog'i
                         SliverToBoxAdapter(
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -557,27 +576,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                     const Text(
                                       'Barcha e\'lonlar',
                                       style: TextStyle(
-                                        fontSize: 16,
+                                        fontSize: 16.5,
                                         fontWeight: FontWeight.w900,
-                                        color: Color(0xFF9F1239),
+                                        color: Color(0xFF0F172A),
                                         letterSpacing: -0.2,
-                                        shadows: [
-                                          Shadow(
-                                            color: Color(0xFFFDA4AF),
-                                            blurRadius: 8,
-                                          ),
-                                        ],
                                       ),
                                     ),
                                     const SizedBox(width: 8),
                                     Container(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 8, vertical: 2),
+                                          horizontal: 8, vertical: 2.5),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFFFF1F2),
+                                        color: const Color(0xFFEFF6FF),
                                         borderRadius: BorderRadius.circular(10),
                                         border: Border.all(
-                                          color: const Color(0xFFFECDD3),
+                                          color: const Color(0xFFBFDBFE),
                                           width: 0.9,
                                         ),
                                       ),
@@ -586,7 +599,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         style: const TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w900,
-                                          color: Color(0xFFBE123C),
+                                          color: Color(0xFF1D4ED8),
                                         ),
                                       ),
                                     ),
@@ -606,7 +619,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
-                                        color: Color(0xFFBE123C),
+                                        color: Color(0xFF2563EB),
                                       ),
                                     ),
                                   ),
@@ -689,6 +702,14 @@ class _HomeScreenState extends State<HomeScreen> {
                               },
                             ),
                           ),
+
+                        // Mijozlar Fikr-Mulohazalari (Scrollable Reviews Section)
+                        const SliverToBoxAdapter(
+                          child: CustomerReviewsSection(),
+                        ),
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: 24),
+                        ),
                       ],
                     ),
             ),

@@ -27,6 +27,8 @@ migrate_working_dir/
 .pub/
 /build/
 !/build/web/
+build/web/.vercel/
+.vercel/
 /coverage/
 
 # Symbolication related

@@ -140,18 +140,18 @@ class _AddListingScreenState extends State<AddListingScreen> {
       hintText: hint,
       hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
       filled: true,
-      fillColor: const Color(0xFFFFF1F2),
+      fillColor: const Color(0xFFF8FAFC),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFFECDD3)),
+        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFFECDD3)),
+        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFBE123C), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
     );
@@ -164,11 +164,11 @@ class _AddListingScreenState extends State<AddListingScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Color(0xFFBE123C)),
+        iconTheme: const IconThemeData(color: Color(0xFF2563EB)),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(
-            color: const Color(0xFFFECDD3),
+            color: const Color(0xFFE2E8F0),
             height: 1,
           ),
         ),
@@ -177,13 +177,8 @@ class _AddListingScreenState extends State<AddListingScreen> {
           style: TextStyle(
             fontWeight: FontWeight.w900,
             fontSize: 17,
-            color: Color(0xFF9F1239),
-            shadows: [
-              Shadow(
-                color: Color(0xFFFDA4AF),
-                blurRadius: 8,
-              ),
-            ],
+            color: Color(0xFF0F172A),
+            letterSpacing: -0.2,
           ),
         ),
       ),

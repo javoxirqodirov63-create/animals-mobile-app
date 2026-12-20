@@ -10,14 +10,14 @@ class ProfileScreen extends StatelessWidget {
     final favCount = context.watch<ListingProvider>().favoriteListings.length;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(
-            color: const Color(0xFFFECDD3),
+            color: const Color(0xFFE2E8F0),
             height: 1,
           ),
         ),
@@ -26,13 +26,8 @@ class ProfileScreen extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.w900,
             fontSize: 19,
-            color: Color(0xFF9F1239),
-            shadows: [
-              Shadow(
-                color: Color(0xFFFDA4AF),
-                blurRadius: 8,
-              ),
-            ],
+            color: Color(0xFF0F172A),
+            letterSpacing: -0.3,
           ),
         ),
       ),
@@ -40,18 +35,18 @@ class ProfileScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // 1. Foydalanuvchi ma'lumotlari kartasi (Och Bardo Neon Profil)
+            // 1. Foydalanuvchi ma'lumotlari kartasi (Euro-Modern Luxe Profil)
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
-                  color: const Color(0xFFFECDD3),
+                  color: const Color(0xFFE2E8F0),
                 ),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x0CBE123C),
+                    color: Color(0x080F172A),
                     blurRadius: 16,
                     offset: Offset(0, 3),
                   ),
@@ -69,12 +64,15 @@ class ProfileScreen extends StatelessWidget {
                             decoration: const BoxDecoration(
                               shape: BoxShape.circle,
                               gradient: LinearGradient(
-                                colors: [Color(0xFFBE123C), Color(0xFFFB7185)],
+                                colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Color(0x40BE123C),
+                                  color: Color(0x332563EB),
                                   blurRadius: 10,
+                                  offset: Offset(0, 3),
                                 ),
                               ],
                             ),
@@ -134,7 +132,7 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Divider(height: 1, color: Color(0xFFFFF1F2)),
+                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
                   const SizedBox(height: 12),
 
                   // Statistika paneli
@@ -142,9 +140,11 @@ class ProfileScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       _buildStatItem('Faol e\'lonlar', '0 ta'),
-                      Container(height: 28, width: 1, color: const Color(0xFFFECDD3)),
+                      Container(
+                          height: 28, width: 1, color: const Color(0xFFE2E8F0)),
                       _buildStatItem('Sevimlilar', '$favCount ta'),
-                      Container(height: 28, width: 1, color: const Color(0xFFFECDD3)),
+                      Container(
+                          height: 28, width: 1, color: const Color(0xFFE2E8F0)),
                       _buildStatItem('Reyting', '★ 5.0'),
                     ],
                   ),
@@ -158,10 +158,10 @@ class ProfileScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFFECDD3)),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x0ABE123C),
+                    color: Color(0x060F172A),
                     blurRadius: 10,
                   ),
                 ],
@@ -174,12 +174,12 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     _buildTile(
                       icon: Icons.inventory_2_outlined,
-                      iconColor: const Color(0xFFBE123C),
+                      iconColor: const Color(0xFF2563EB),
                       title: 'Mening e\'lonlarim',
                       onTap: () {},
                     ),
                     const Divider(
-                        height: 1, indent: 56, color: Color(0xFFFFF1F2)),
+                        height: 1, indent: 56, color: Color(0xFFF1F5F9)),
                     _buildTile(
                       icon: Icons.history_rounded,
                       iconColor: const Color(0xFFD97706),
@@ -187,23 +187,23 @@ class ProfileScreen extends StatelessWidget {
                       onTap: () {},
                     ),
                     const Divider(
-                        height: 1, indent: 56, color: Color(0xFFFFF1F2)),
+                        height: 1, indent: 56, color: Color(0xFFF1F5F9)),
                     _buildTile(
                       icon: Icons.notifications_outlined,
-                      iconColor: const Color(0xFFBE123C),
+                      iconColor: const Color(0xFF2563EB),
                       title: 'Xabarlar va bildirishnomalar',
                       onTap: () {},
                     ),
                     const Divider(
-                        height: 1, indent: 56, color: Color(0xFFFFF1F2)),
+                        height: 1, indent: 56, color: Color(0xFFF1F5F9)),
                     _buildTile(
                       icon: Icons.support_agent_rounded,
-                      iconColor: const Color(0xFF059669),
+                      iconColor: const Color(0xFF10B981),
                       title: 'Qo\'llab-quvvatlash xizmati',
                       onTap: () {},
                     ),
                     const Divider(
-                        height: 1, indent: 56, color: Color(0xFFFFF1F2)),
+                        height: 1, indent: 56, color: Color(0xFFF1F5F9)),
                     _buildTile(
                       icon: Icons.settings_outlined,
                       iconColor: const Color(0xFF64748B),
@@ -218,7 +218,7 @@ class ProfileScreen extends StatelessWidget {
 
             // Versiya ma'lumoti
             const Text(
-              'Animals-uz • Och Bardo Neon v2.5.0',
+              'Animals-uz • Euro-Modern Luxe v3.0',
               style: TextStyle(
                 fontSize: 12,
                 color: Color(0xFF94A3B8),
@@ -239,13 +239,7 @@ class ProfileScreen extends StatelessWidget {
           style: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w900,
-            color: Color(0xFFBE123C),
-            shadows: [
-              Shadow(
-                color: Color(0xFFFDA4AF),
-                blurRadius: 6,
-              ),
-            ],
+            color: Color(0xFF2563EB),
           ),
         ),
         const SizedBox(height: 2),
@@ -271,10 +265,10 @@ class ProfileScreen extends StatelessWidget {
       leading: Container(
         padding: const EdgeInsets.all(7.5),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF1F2),
+          color: const Color(0xFFEFF6FF),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: const Color(0xFFFECDD3),
+            color: const Color(0xFFBFDBFE),
             width: 0.8,
           ),
         ),

@@ -47,19 +47,19 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
   }) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFFFECDD3),
-            width: 1,
+            color: const Color(0xFFE2E8F0),
+            width: 1.0,
           ),
-          boxShadow: [
+          boxShadow: const [
             BoxShadow(
-              color: const Color(0xFFBE123C).withValues(alpha: 0.06),
+              color: Color(0x060F172A),
               blurRadius: 10,
-              offset: const Offset(0, 3),
+              offset: Offset(0, 3),
             ),
           ],
         ),
@@ -67,40 +67,34 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.all(7),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: iconBg,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: iconColor.withValues(alpha: 0.35),
+                  color: iconColor.withValues(alpha: 0.25),
                   width: 0.8,
                 ),
               ),
               child: Icon(icon, size: 20, color: iconColor),
             ),
-            const SizedBox(height: 7),
+            const SizedBox(height: 8),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 11.5,
+              style: const TextStyle(
+                fontSize: 12.5,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF0F172A),
+                color: Color(0xFF0F172A),
                 height: 1.15,
-                shadows: [
-                  Shadow(
-                    color: iconColor.withValues(alpha: 0.25),
-                    blurRadius: 4,
-                  ),
-                ],
               ),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 3),
             Text(
               subtitle,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 10,
+                fontSize: 10.5,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF64748B),
                 height: 1.15,
@@ -109,6 +103,51 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildStatPill(
+      {required String value,
+      required String label,
+      required IconData icon,
+      required Color color}) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.12),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 13, color: color),
+        ),
+        const SizedBox(width: 6),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF0F172A),
+                height: 1.1,
+              ),
+            ),
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF64748B),
+                height: 1.1,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -126,32 +165,58 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. Och Bardo Asosiy Hero Banner (Oq Fon + O'ng tomonda Animatsion Rasmlar Karuseli)
+              // 1. Zamonaviy Yevropa Ambient Mesh Hero Banneri
               Container(
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: Colors.white, // TOZA OQ FON
-                  borderRadius: BorderRadius.circular(config.cardRadius + 2),
+                  gradient: const LinearGradient(
+                    colors: [
+                      Color(0xFFEFF6FF), // Azure 50
+                      Color(0xFFF8FAFC), // Alabaster Pearl
+                      Color(0xFFFFFBEB), // Sunset Amber 50
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(config.cardRadius + 4),
                   border: Border.all(
-                    color: const Color(0xFFFECDD3)
-                        .withValues(alpha: 0.8 + 0.2 * glow),
+                    color: const Color(0xFFBFDBFE)
+                        .withValues(alpha: 0.85 + 0.15 * glow),
                     width: 1.2,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFBE123C)
-                          .withValues(alpha: 0.08 + 0.06 * glow),
-                      blurRadius: 20 + 8 * glow,
-                      offset: const Offset(0, 5),
+                      color: const Color(0xFF2563EB)
+                          .withValues(alpha: 0.08 + 0.04 * glow),
+                      blurRadius: 24 + 6 * glow,
+                      offset: const Offset(0, 6),
                     ),
                   ],
                 ),
                 child: Stack(
                   children: [
-                    // Orqa fondagi ambient och bardo nur doiralari
+                    // Orqa fondagi ambient nur doiralari (European Mesh Glow)
                     Positioned(
-                      top: -25,
-                      right: -25,
+                      top: -30,
+                      right: -30,
+                      child: Container(
+                        width: 180,
+                        height: 180,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(
+                            colors: [
+                              const Color(0xFFBFDBFE)
+                                  .withValues(alpha: 0.8 + 0.2 * glow),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      bottom: -30,
+                      left: -30,
                       child: Container(
                         width: 160,
                         height: 160,
@@ -159,26 +224,8 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              const Color(0xFFFFF1F2)
-                                  .withValues(alpha: 0.7 + 0.3 * glow),
-                              Colors.transparent,
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      bottom: -25,
-                      left: -25,
-                      child: Container(
-                        width: 140,
-                        height: 140,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [
-                              const Color(0xFFFECDD3)
-                                  .withValues(alpha: 0.35 + 0.2 * glow),
+                              const Color(0xFFFEF3C7)
+                                  .withValues(alpha: 0.5 + 0.2 * glow),
                               Colors.transparent,
                             ],
                           ),
@@ -186,31 +233,31 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
                       ),
                     ),
 
-                    // Moslashuvchan 2-ustunli Tartib (Chapda Matn, O'ngda Animatsion Uy Hayvonlari Karuseli)
+                    // Moslashuvchan 2-ustunli Tartib
                     LayoutBuilder(
                       builder: (context, constraints) {
-                        final isWide = constraints.maxWidth >= 680;
+                        final isWide = constraints.maxWidth >= 740;
 
                         final heroLeftContent = Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            // Och Bardo Neon Pill Badge
+                            // Zamonaviy Pill Badge
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 11, vertical: 5),
+                                  horizontal: 12, vertical: 6),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFF1F2),
+                                color: const Color(0xFFEFF6FF),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: const Color(0xFFFB7185)
-                                      .withValues(alpha: 0.5 + 0.3 * glow),
+                                  color: const Color(0xFFBFDBFE)
+                                      .withValues(alpha: 0.7 + 0.3 * glow),
                                   width: 1,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFFFB7185)
-                                        .withValues(alpha: 0.25 + 0.15 * glow),
+                                    color: const Color(0xFF2563EB)
+                                        .withValues(alpha: 0.12 + 0.08 * glow),
                                     blurRadius: 8 + 4 * glow,
                                   ),
                                 ],
@@ -218,70 +265,51 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Text('⚡',
+                                  const Text('✨',
                                       style: TextStyle(fontSize: 12)),
-                                  const SizedBox(width: 5),
+                                  const SizedBox(width: 6),
                                   Text(
                                     config.heroBadge,
-                                    style: TextStyle(
-                                      color: const Color(0xFFBE123C),
+                                    style: const TextStyle(
+                                      color: Color(0xFF1D4ED8),
                                       fontSize: 11,
                                       fontWeight: FontWeight.w900,
-                                      letterSpacing: 0.3,
-                                      shadows: [
-                                        Shadow(
-                                          color: const Color(0xFFFB7185)
-                                              .withValues(
-                                                  alpha: 0.5 + 0.3 * glow),
-                                          blurRadius: 6,
-                                        ),
-                                      ],
+                                      letterSpacing: 0.4,
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 14),
 
-                            // Katta Sarlavha (Och Bardo Neon Yozuvlar)
+                            // Katta Sarlavha
                             Text(
                               config.heroTitle,
                               style: TextStyle(
-                                fontSize: isWide ? 24 : 20,
+                                fontSize: isWide ? 26 : 21,
                                 fontWeight: FontWeight.w900,
-                                color: const Color(0xFF9F1239),
+                                color: const Color(0xFF0F172A),
                                 height: 1.25,
-                                letterSpacing: -0.4,
-                                shadows: [
-                                  Shadow(
-                                    color: const Color(0xFFFB7185)
-                                        .withValues(alpha: 0.65 + 0.3 * glow),
-                                    blurRadius: 10 + 6 * glow,
-                                  ),
-                                  Shadow(
-                                    color: const Color(0xFFBE123C)
-                                        .withValues(alpha: 0.25),
-                                    blurRadius: 20,
-                                  ),
-                                ],
+                                letterSpacing: -0.5,
                               ),
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 8),
 
                             // Tavsif
                             Text(
                               config.heroSubtitle,
                               style: const TextStyle(
-                                fontSize: 12.5,
-                                color: Color(0xFF64748B),
-                                height: 1.35,
+                                fontSize: 13,
+                                color: Color(0xFF475569),
+                                height: 1.4,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 18),
 
                             // 2 ta Harakat Tugmasi
                             Wrap(
-                              spacing: 10,
+                              spacing: 12,
                               runSpacing: 10,
                               children: [
                                 ElevatedButton(
@@ -295,27 +323,27 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
                                     );
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFFBE123C),
+                                    backgroundColor: const Color(0xFF2563EB),
                                     foregroundColor: Colors.white,
                                     elevation: 0,
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 18, vertical: 12),
+                                        horizontal: 20, vertical: 13),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(14),
                                     ),
-                                    shadowColor: const Color(0xFFBE123C)
+                                    shadowColor: const Color(0xFF2563EB)
                                         .withValues(alpha: 0.4),
                                   ),
                                   child: const Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(Icons.add_circle_outline_rounded,
-                                          size: 16, color: Colors.white),
-                                      SizedBox(width: 6),
+                                          size: 17, color: Colors.white),
+                                      SizedBox(width: 7),
                                       Text(
                                         'E\'lon berish',
                                         style: TextStyle(
-                                          fontSize: 12.5,
+                                          fontSize: 13,
                                           fontWeight: FontWeight.w900,
                                           letterSpacing: 0.2,
                                           color: Colors.white,
@@ -327,15 +355,15 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
                                 OutlinedButton(
                                   onPressed: widget.onExploreTap,
                                   style: OutlinedButton.styleFrom(
-                                    backgroundColor: const Color(0xFFFFF1F2),
-                                    foregroundColor: const Color(0xFFBE123C),
+                                    backgroundColor: const Color(0xFFEFF6FF),
+                                    foregroundColor: const Color(0xFF1D4ED8),
                                     side: BorderSide(
-                                      color: const Color(0xFFBE123C)
+                                      color: const Color(0xFF2563EB)
                                           .withValues(alpha: 0.6 + 0.3 * glow),
                                       width: 1.3,
                                     ),
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 16, vertical: 12),
+                                        horizontal: 18, vertical: 13),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(14),
                                     ),
@@ -345,32 +373,64 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
                                     children: [
                                       Text(
                                         config.heroCtaText,
-                                        style: TextStyle(
-                                          fontSize: 12.5,
+                                        style: const TextStyle(
+                                          fontSize: 13,
                                           fontWeight: FontWeight.w800,
-                                          color: const Color(0xFFBE123C),
-                                          shadows: [
-                                            Shadow(
-                                              color: const Color(0xFFFB7185)
-                                                  .withValues(alpha: 0.5),
-                                              blurRadius: 5,
-                                            ),
-                                          ],
+                                          color: Color(0xFF1D4ED8),
                                         ),
                                       ),
-                                      const SizedBox(width: 5),
+                                      const SizedBox(width: 6),
                                       const Icon(Icons.arrow_downward_rounded,
-                                          size: 15, color: Color(0xFFBE123C)),
+                                          size: 16, color: Color(0xFF1D4ED8)),
                                     ],
                                   ),
                                 ),
                               ],
                             ),
+
+                            // Statistika & Ishonch lentasi
+                            Container(
+                              margin: const EdgeInsets.only(top: 18),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 14, vertical: 9),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.9),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: const Color(0xFFE2E8F0),
+                                  width: 0.9,
+                                ),
+                              ),
+                              child: Wrap(
+                                spacing: 14,
+                                runSpacing: 8,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  _buildStatPill(
+                                    value: '10,000+',
+                                    label: 'Sara jonivorlar',
+                                    icon: Icons.pets_rounded,
+                                    color: const Color(0xFF2563EB),
+                                  ),
+                                  _buildStatPill(
+                                    value: '100%',
+                                    label: 'Veterinar ko\'rigi',
+                                    icon: Icons.verified_user_rounded,
+                                    color: const Color(0xFF10B981),
+                                  ),
+                                  _buildStatPill(
+                                    value: '4.95 ★',
+                                    label: 'Mijozlar bahosi',
+                                    icon: Icons.star_rounded,
+                                    color: const Color(0xFFD97706),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ],
                         );
 
                         if (isWide) {
-                          // Desktop / Katta ekran: Chapda matn, o'ngda animatsion karusel
                           return Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -378,31 +438,30 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
                                 flex: 6,
                                 child: heroLeftContent,
                               ),
-                              const SizedBox(width: 20),
+                              const SizedBox(width: 24),
                               ConstrainedBox(
                                 constraints: const BoxConstraints(
-                                  minWidth: 240,
-                                  maxWidth: 290,
-                                  minHeight: 280,
-                                  maxHeight: 310,
+                                  minWidth: 280,
+                                  maxWidth: 340,
+                                  minHeight: 340,
+                                  maxHeight: 390,
                                 ),
                                 child: _HeroPetCarousel(glow: glow),
                               ),
                             ],
                           );
                         } else {
-                          // Mobil / Kichik ekran: Yuqorida matn, pastida to'liq kartochka
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               heroLeftContent,
-                              const SizedBox(height: 18),
+                              const SizedBox(height: 20),
                               Center(
                                 child: ConstrainedBox(
                                   constraints: const BoxConstraints(
-                                    maxWidth: 360,
-                                    minHeight: 250,
-                                    maxHeight: 270,
+                                    maxWidth: 380,
+                                    minHeight: 280,
+                                    maxHeight: 320,
                                   ),
                                   child: _HeroPetCarousel(glow: glow),
                                 ),
@@ -417,23 +476,23 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
               ),
               const SizedBox(height: 10),
 
-              // 2. 3 ta Och Bardo Ishonch va Afzallik Plitkalari
+              // 2. 3 ta Zamonaviy Yevropa Ishonch Plitkalari
               Row(
                 children: [
                   _buildBenefitCard(
                     icon: Icons.health_and_safety_outlined,
                     title: 'Veterinar',
                     subtitle: 'Ko\'rigi & Pasport',
-                    iconColor: const Color(0xFFBE123C),
-                    iconBg: const Color(0xFFFFF1F2),
+                    iconColor: const Color(0xFF10B981),
+                    iconBg: const Color(0xFFECFDF5),
                   ),
                   const SizedBox(width: 8),
                   _buildBenefitCard(
                     icon: Icons.verified_user_outlined,
                     title: '100% Xavfsiz',
-                    subtitle: 'Ishonchli savdo',
-                    iconColor: const Color(0xFF059669),
-                    iconBg: const Color(0xFFDCFCE7),
+                    subtitle: 'Yevropa kafolati',
+                    iconColor: const Color(0xFF2563EB),
+                    iconBg: const Color(0xFFEFF6FF),
                   ),
                   const SizedBox(width: 8),
                   _buildBenefitCard(
@@ -453,12 +512,24 @@ class _VoldogHeroBannerState extends State<VoldogHeroBanner>
   }
 }
 
-/// O'ng tarafdagi animatsion almashib turadigan uy hayvonlari rasmlari karuseli
-/// Foydalanuvchi yuborgan namunaviy skrinshotga 100% moslashtirilgan:
-/// - Dumaloq qirrali vertikal kartochka
-/// - Chap (<) va o'ng (>) dumaloq tugmalar
-/// - Pastdagi oval kapsula ichidagi nuqtalar (faoli uzun oq pill)
-/// - 3.8 soniyada silliq animatsiya bilan o'zi almashadi
+class _HeroPetItem {
+  final String name;
+  final String category;
+  final String emoji;
+  final String assetPath;
+  final String status;
+  final String price;
+
+  const _HeroPetItem({
+    required this.name,
+    required this.category,
+    required this.emoji,
+    required this.assetPath,
+    required this.status,
+    required this.price,
+  });
+}
+
 class _HeroPetCarousel extends StatefulWidget {
   final double glow;
 
@@ -468,88 +539,58 @@ class _HeroPetCarousel extends StatefulWidget {
   State<_HeroPetCarousel> createState() => _HeroPetCarouselState();
 }
 
-class _HeroPetItem {
-  final String name;
-  final String category;
-  final String emoji;
-  final String imageUrl;
-  final String status;
-  final String price;
-
-  const _HeroPetItem({
-    required this.name,
-    required this.category,
-    required this.emoji,
-    required this.imageUrl,
-    required this.status,
-    required this.price,
-  });
-}
-
 class _HeroPetCarouselState extends State<_HeroPetCarousel> {
   late final PageController _pageController;
   Timer? _autoSlideTimer;
   int _currentPage = 0;
 
   static const List<_HeroPetItem> _pets = [
-    // 1. Skrinshotdagi yashil to'tiqushga mos
     _HeroPetItem(
       name: 'To\'lqinsimon Sayroqi To\'tiqush',
       category: 'Parrandalar',
       emoji: '🦜',
-      imageUrl:
-          'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80',
+      assetPath: 'assets/images/parrot.png',
       status: 'Faol & Sayroqi',
       price: '250,000 UZS',
     ),
-    // 2. Shotland mushukchasi
     _HeroPetItem(
       name: 'Shotland Buklama (Scottish Fold)',
       category: 'Uy hayvonlari',
       emoji: '🐱',
-      imageUrl:
-          'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80',
+      assetPath: 'assets/images/cat.jpg',
       status: 'Pasportli & Emlangan',
       price: '1,200,000 UZS',
     ),
-    // 3. Nemis Ovcharkasi
     _HeroPetItem(
       name: 'Nemis Ovcharkasi (German Shepherd)',
       category: 'Uy hayvonlari',
       emoji: '🐕',
-      imageUrl:
-          'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=800&q=80',
+      assetPath: 'assets/images/dog.jpg',
       status: 'Toza naslli kuchukcha',
       price: '2,500,000 UZS',
     ),
-    // 4. Mitti Quyoncha
     _HeroPetItem(
       name: 'Mittivoy Xonaki Quyoncha',
       category: 'Uy hayvonlari',
       emoji: '🐰',
-      imageUrl:
-          'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80',
+      assetPath: 'assets/images/rabbit.jpg',
       status: 'Yuvosh & Bolajon',
       price: '180,000 UZS',
     ),
-    // 5. Qorabayir tulpor
     _HeroPetItem(
       name: 'Naslli Qorabayir Toychoq',
       category: 'Chorva & Otlar',
       emoji: '🐎',
-      imageUrl:
-          'https://images.unsplash.com/photo-1553284965-83fd3e82fa5f?auto=format&fit=crop&w=800&q=80',
-      status: 'Shajarali zot',
+      assetPath: 'assets/images/horse.jpg',
+      status: 'Shajarali tulpor',
       price: '24,000,000 UZS',
     ),
-    // 6. Oltinrang Retriever
     _HeroPetItem(
       name: 'Oltinrang Retriever (Golden)',
       category: 'Uy hayvonlari',
       emoji: '🦮',
-      imageUrl:
-          'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80',
-      status: 'Mehribon xonadon do\'sti',
+      assetPath: 'assets/images/golden.jpg',
+      status: 'Sodiq xonadon do\'sti',
       price: '3,200,000 UZS',
     ),
   ];
@@ -607,23 +648,23 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: const Color(0xFFFECDD3)
+          color: const Color(0xFFBFDBFE)
               .withValues(alpha: 0.85 + 0.15 * widget.glow),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFBE123C)
-                .withValues(alpha: 0.14 + 0.08 * widget.glow),
-            blurRadius: 18 + 6 * widget.glow,
+            color: const Color(0xFF2563EB)
+                .withValues(alpha: 0.15 + 0.08 * widget.glow),
+            blurRadius: 20 + 6 * widget.glow,
             offset: const Offset(0, 6),
           ),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20.5),
+        borderRadius: BorderRadius.circular(22.5),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -639,13 +680,12 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                 return Stack(
                   fit: StackFit.expand,
                   children: [
-                    // Jonivorning yuqori sifatli rasmi
-                    Image.network(
-                      pet.imageUrl,
+                    Image.asset(
+                      pet.assetPath,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Container(
-                          color: const Color(0xFFFFF1F2),
+                          color: const Color(0xFFEFF6FF),
                           child: Center(
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
@@ -659,7 +699,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFFBE123C),
+                                    color: Color(0xFF2563EB),
                                   ),
                                 ),
                               ],
@@ -669,12 +709,12 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                       },
                     ),
 
-                    // Pastki qorong'ilashuvchi gradient (matnlar o'qilishi uchun)
+                    // Pastki gradient
                     Positioned(
                       bottom: 0,
                       left: 0,
                       right: 0,
-                      height: 100,
+                      height: 110,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -682,18 +722,18 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                             end: Alignment.bottomCenter,
                             colors: [
                               Colors.transparent,
-                              Colors.black.withValues(alpha: 0.78),
+                              Colors.black.withValues(alpha: 0.82),
                             ],
                           ),
                         ),
                       ),
                     ),
 
-                    // Jonivor haqida ma'lumot (Pastda nuqtalardan sal teparoqda)
+                    // Jonivor haqida ma'lumot
                     Positioned(
                       bottom: 34,
-                      left: 12,
-                      right: 12,
+                      left: 14,
+                      right: 14,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
@@ -708,7 +748,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w900,
-                                    fontSize: 13,
+                                    fontSize: 13.5,
                                     shadows: [
                                       Shadow(
                                         color: Colors.black,
@@ -720,7 +760,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 3),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -728,16 +768,29 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                                 '${pet.emoji} ${pet.status}',
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.9),
-                                  fontSize: 10.5,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              Text(
-                                pet.price,
-                                style: const TextStyle(
-                                  color: Color(0xFFFECDD3),
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w900,
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2.5),
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      Color(0xFF2563EB),
+                                      Color(0xFF1D4ED8),
+                                    ],
+                                  ),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  pet.price,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w900,
+                                  ),
                                 ),
                               ),
                             ],
@@ -750,17 +803,18 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
               },
             ),
 
-            // Tepada Neon jonivorlar ko'rsatkichi (Pill badge)
+            // Tepada jonivorlar ko'rsatkichi
             Positioned(
-              top: 10,
-              left: 10,
+              top: 12,
+              left: 12,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.55),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: const Color(0xFFFB7185).withValues(alpha: 0.7),
+                    color: const Color(0xFF60A5FA).withValues(alpha: 0.7),
                     width: 0.9,
                   ),
                 ),
@@ -773,7 +827,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                       '${_currentPage + 1}/${_pets.length}',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 10,
+                        fontSize: 10.5,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -782,7 +836,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
               ),
             ),
 
-            // Chapga tugmasi (<) - Skrinshotdagi kabi frosted doira
+            // Chapga tugmasi (<)
             Positioned(
               left: 8,
               top: 0,
@@ -794,20 +848,20 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                     onTap: _prev,
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
-                      width: 32,
-                      height: 32,
+                      width: 34,
+                      height: 34,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.black.withValues(alpha: 0.45),
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.45),
+                          color: Colors.white.withValues(alpha: 0.5),
                           width: 0.9,
                         ),
                       ),
                       child: const Icon(
                         Icons.chevron_left_rounded,
                         color: Colors.white,
-                        size: 22,
+                        size: 23,
                       ),
                     ),
                   ),
@@ -815,7 +869,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
               ),
             ),
 
-            // O'ngga tugmasi (>) - Skrinshotdagi kabi frosted doira
+            // O'ngga tugmasi (>)
             Positioned(
               right: 8,
               top: 0,
@@ -827,20 +881,20 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                     onTap: _next,
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
-                      width: 32,
-                      height: 32,
+                      width: 34,
+                      height: 34,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.black.withValues(alpha: 0.45),
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.45),
+                          color: Colors.white.withValues(alpha: 0.5),
                           width: 0.9,
                         ),
                       ),
                       child: const Icon(
                         Icons.chevron_right_rounded,
                         color: Colors.white,
-                        size: 22,
+                        size: 23,
                       ),
                     ),
                   ),
@@ -848,7 +902,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
               ),
             ),
 
-            // Pastki Slayder Nuqtalari Kapsulasi (Skrinshotdagi kabi)
+            // Pastki Slayder Nuqtalari
             Positioned(
               bottom: 9,
               left: 0,
@@ -875,7 +929,7 @@ class _HeroPetCarouselState extends State<_HeroPetCarousel> {
                           height: 6,
                           decoration: BoxDecoration(
                             color: isActive
-                                ? Colors.white
+                                ? const Color(0xFF60A5FA)
                                 : Colors.white.withValues(alpha: 0.45),
                             borderRadius: BorderRadius.circular(3),
                           ),

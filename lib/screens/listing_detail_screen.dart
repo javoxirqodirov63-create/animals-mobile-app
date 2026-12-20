@@ -54,13 +54,13 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(
-            color: const Color(0xFFFECDD3),
+            color: const Color(0xFFE2E8F0),
             height: 1,
           ),
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded,
-              size: 19, color: Color(0xFFBE123C)),
+              size: 19, color: AppColors.primary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -78,7 +78,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
               return IconButton(
                 icon: Icon(
                   isFav ? Icons.favorite : Icons.favorite_border,
-                  color: isFav ? const Color(0xFFBE123C) : const Color(0xFF94A3B8),
+                  color: isFav ? const Color(0xFFEF4444) : const Color(0xFF94A3B8),
                   size: 22,
                 ),
                 onPressed: () => provider.toggleFavorite(listing.id),
@@ -203,14 +203,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                         style: const TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFFBE123C),
+                          color: AppColors.primary,
                           letterSpacing: -0.3,
-                          shadows: [
-                            Shadow(
-                              color: Color(0xFFFDA4AF),
-                              blurRadius: 10,
-                            ),
-                          ],
                         ),
                       ),
                       if (listing.isNegotiable)

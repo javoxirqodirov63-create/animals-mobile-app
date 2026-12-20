@@ -28,40 +28,29 @@ class FeaturedCarousel extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16.5,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF9F1239),
+                      color: Color(0xFF0F172A),
                       letterSpacing: -0.3,
-                      shadows: [
-                        Shadow(
-                          color: Color(0xFFFDA4AF),
-                          blurRadius: 8,
-                        ),
-                      ],
                     ),
                   ),
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3.5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 9, vertical: 3.5),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF1F2),
+                  color: const Color(0xFFFEF3C7),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: const Color(0xFFFECDD3),
+                    color: const Color(0xFFFDE68A),
                     width: 0.9,
                   ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x1FBE123C),
-                      blurRadius: 6,
-                    ),
-                  ],
                 ),
                 child: const Text(
-                  '⚡ Elita zotlar',
+                  '⭐ Elita zotlar',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFFBE123C),
+                    color: Color(0xFF92400E),
                   ),
                 ),
               ),
@@ -82,10 +71,10 @@ class FeaturedCarousel extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFFECDD3)),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
                   boxShadow: const [
                     BoxShadow(
-                      color: Color(0x0CBE123C),
+                      color: Color(0x080F172A),
                       blurRadius: 10,
                       offset: Offset(0, 3),
                     ),
@@ -112,20 +101,24 @@ class FeaturedCarousel extends StatelessWidget {
                         child: SizedBox(
                           height: 100,
                           width: double.infinity,
-                          child: Image.network(
-                            listing.imageUrls.isNotEmpty
-                                ? listing.imageUrls.first
-                                : 'https://via.placeholder.com/200',
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) =>
-                                Container(
-                              color: const Color(0xFFFFF1F2),
-                              child: const Icon(
-                                Icons.pets_rounded,
-                                color: Color(0xFFFDA4AF),
-                              ),
-                            ),
-                          ),
+                          child: (listing.imageUrls.isNotEmpty &&
+                                  listing.imageUrls.first.startsWith('assets/'))
+                              ? Image.asset(
+                                  listing.imageUrls.first,
+                                  fit: BoxFit.cover,
+                                )
+                              : Image.network(
+                                  listing.imageUrls.isNotEmpty
+                                      ? listing.imageUrls.first
+                                      : 'https://via.placeholder.com/200',
+                                  fit: BoxFit.cover,
+                                  errorBuilder:
+                                      (context, error, stackTrace) =>
+                                          Image.asset(
+                                    'assets/images/dog.jpg',
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
                         ),
                       ),
                       Padding(
@@ -140,13 +133,7 @@ class FeaturedCarousel extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w900,
-                                color: Color(0xFFBE123C),
-                                shadows: [
-                                  Shadow(
-                                    color: Color(0xFFFDA4AF),
-                                    blurRadius: 6,
-                                  ),
-                                ],
+                                color: Color(0xFF2563EB),
                               ),
                             ),
                             const SizedBox(height: 2),

@@ -12,15 +12,15 @@ class FavoritesScreen extends StatelessWidget {
     final favorites = provider.favoriteListings;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Color(0xFFBE123C)),
+        iconTheme: const IconThemeData(color: Color(0xFF2563EB)),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(
-            color: const Color(0xFFFECDD3),
+            color: const Color(0xFFE2E8F0),
             height: 1,
           ),
         ),
@@ -29,13 +29,8 @@ class FavoritesScreen extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.w900,
             fontSize: 19,
-            color: Color(0xFF9F1239),
-            shadows: [
-              Shadow(
-                color: Color(0xFFFDA4AF),
-                blurRadius: 8,
-              ),
-            ],
+            color: Color(0xFF0F172A),
+            letterSpacing: -0.3,
           ),
         ),
       ),
@@ -48,13 +43,13 @@ class FavoritesScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(22),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFFFFF1F2),
+                      color: const Color(0xFFEFF6FF),
                       border: Border.all(
-                        color: const Color(0xFFFECDD3),
+                        color: const Color(0xFFBFDBFE),
                       ),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0x1ABE123C),
+                          color: Color(0x1A2563EB),
                           blurRadius: 16,
                         ),
                       ],
@@ -62,7 +57,7 @@ class FavoritesScreen extends StatelessWidget {
                     child: const Icon(
                       Icons.favorite_rounded,
                       size: 48,
-                      color: Color(0xFFBE123C),
+                      color: Color(0xFF2563EB),
                     ),
                   ),
                   const SizedBox(height: 18),

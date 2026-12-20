@@ -22,19 +22,21 @@ class ListingProvider with ChangeNotifier {
   Future<void> _initListings() async {
     _listings = MockDataService.getInitialListings();
 
-    // 1. O'zimizning serverimizdan yuklash
-    try {
-      _isLoading = true;
-      notifyListeners();
+    // 1. O'zimizning maxsus serverimiz sozlangan bo'lsa undan yuklash
+    if (ApiService.isConfigured) {
+      try {
+        _isLoading = true;
+        notifyListeners();
 
-      final serverListings = await ApiService.fetchListings();
-      if (serverListings.isNotEmpty) {
-        _listings = serverListings;
+        final serverListings = await ApiService.fetchListings();
+        if (serverListings.isNotEmpty) {
+          _listings = serverListings;
+        }
+      } catch (_) {
+      } finally {
+        _isLoading = false;
+        notifyListeners();
       }
-    } catch (_) {
-    } finally {
-      _isLoading = false;
-      notifyListeners();
     }
 
     // 2. Agar Supabase sozlangan bo'lsa

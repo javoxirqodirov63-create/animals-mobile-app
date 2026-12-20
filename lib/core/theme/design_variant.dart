@@ -52,29 +52,30 @@ class DesignThemeConfig {
       case AppDesignVariant.cyberNeon:
         return const DesignThemeConfig(
           variant: AppDesignVariant.cyberNeon,
-          name: '1. Och Bardo Neon',
-          subtitle: 'Oq Fon & Och Bardo Neon Yozuvlar',
-          emoji: '⚡',
-          primary: Color(0xFFBE123C), // Jonli Och Bardo
-          primaryAccent: Color(0xFFFB7185), // Neon Och Bardo Rose
-          background: Colors.white, // TALAB BO'YICHA: TOZA OQ FON
-          cardColor: Colors.white, // Oq kartochkalar
-          border: Color(0xFFFECDD3), // Och Bardo hoshiya
+          name: '1. Euro-Modern Luxe',
+          subtitle: 'Zamonaviy Yevropa Uslubi & Alabaster Fon',
+          emoji: '🇪🇺',
+          primary: Color(0xFF2563EB), // Royal Azure
+          primaryAccent: Color(0xFF3B82F6), // Azure Light
+          background: Color(0xFFF8FAFC), // European Alabaster Pearl
+          cardColor: Colors.white, // Oq suzuvchi kartochkalar
+          border: Color(0xFFE2E8F0), // Zamonaviy nozik chegara
           textPrimary: Color(0xFF0F172A),
-          textSecondary: Color(0xFF64748B),
+          textSecondary: Color(0xFF475569),
           cardRadius: 18.0,
-          heroTitle: 'Hayvonlaringiz uchun\n100% sara va xavfsiz bozor 🐾',
-          heroSubtitle: 'Oq fonda nafis och bardo neon uslubidagi zamonaviy hayvonlar va chorva bozori.',
-          heroBadge: '⚡ OCH BARDO NEON • RASMIY BOZOR',
+          heroTitle: 'Jonivoringizga yangi xonadon toping yoki\norzuingizdagi do\'stni xarid qiling 🐾',
+          heroSubtitle:
+              'Minglab zotdor jonivorlar, to\'yimli ozuqalar va professional veterinar xizmatlari Yevropa sifat andozasida.',
+          heroBadge: '✨ O\'ZBEKISTON #1 ISHONCHLI BOZORI',
           heroCtaText: 'Jonivorlarni ko\'rish',
           cardShadow: [
             BoxShadow(
-              color: Color(0x1FBE123C),
+              color: Color(0x102563EB),
               blurRadius: 18,
               offset: Offset(0, 4),
             ),
             BoxShadow(
-              color: Color(0x08000000),
+              color: Color(0x080F172A),
               blurRadius: 8,
               offset: Offset(0, 2),
             ),

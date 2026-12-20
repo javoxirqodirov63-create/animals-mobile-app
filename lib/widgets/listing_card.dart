@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/models/listing_model.dart';
 import '../providers/listing_provider.dart';
-import '../providers/theme_provider.dart';
 import '../screens/listing_detail_screen.dart';
 
 class ListingCard extends StatefulWidget {
@@ -20,7 +19,6 @@ class _ListingCardState extends State<ListingCard> {
   @override
   Widget build(BuildContext context) {
     final listing = widget.listing;
-    final config = context.watch<ThemeProvider>().config;
 
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
@@ -28,42 +26,42 @@ class _ListingCardState extends State<ListingCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
-        transform: Matrix4.translationValues(0.0, _isHovered ? -3.5 : 0.0, 0.0),
+        transform: Matrix4.translationValues(0.0, _isHovered ? -4.0 : 0.0, 0.0),
         decoration: BoxDecoration(
-          color: Colors.white, // TALAB BO'YICHA: TOZA OQ FON
-          borderRadius: BorderRadius.circular(config.cardRadius),
+          color: Colors.white, // Sof toza oq suzuvchi kartochka
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: _isHovered
-                ? const Color(0xFFFB7185)
-                : const Color(0xFFFECDD3),
-            width: _isHovered ? 1.4 : 1.0,
+                ? const Color(0xFF3B82F6)
+                : const Color(0xFFE2E8F0),
+            width: _isHovered ? 1.5 : 1.0,
           ),
           boxShadow: _isHovered
               ? [
                   BoxShadow(
-                    color: const Color(0xFFFB7185).withValues(alpha: 0.35),
+                    color: const Color(0xFF2563EB).withValues(alpha: 0.18),
                     blurRadius: 20,
                     spreadRadius: 1,
                     offset: const Offset(0, 6),
                   ),
-                  BoxShadow(
-                    color: const Color(0xFFBE123C).withValues(alpha: 0.15),
-                    blurRadius: 12,
+                  const BoxShadow(
+                    color: Color(0x0F0F172A),
+                    blurRadius: 10,
                   ),
                 ]
-              : [
+              : const [
                   BoxShadow(
-                    color: const Color(0xFFBE123C).withValues(alpha: 0.07),
-                    blurRadius: 12,
-                    offset: const Offset(0, 3),
+                    color: Color(0x080F172A),
+                    blurRadius: 10,
+                    offset: Offset(0, 3),
                   ),
                 ],
         ),
         child: Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(config.cardRadius),
+          borderRadius: BorderRadius.circular(16),
           child: InkWell(
-            borderRadius: BorderRadius.circular(config.cardRadius),
+            borderRadius: BorderRadius.circular(16),
             onTap: () {
               Navigator.push(
                 context,
@@ -76,35 +74,37 @@ class _ListingCardState extends State<ListingCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // 1. Rasm qismi va Och Bardo Mikronishonlar
+                // 1. Rasm va Mikronishonlar
                 Stack(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(config.cardRadius - 1),
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(15),
                       ),
                       child: SizedBox(
-                        height: 132,
+                        height: 136,
                         width: double.infinity,
-                        child: Image.network(
-                          listing.imageUrls.isNotEmpty
-                              ? listing.imageUrls.first
-                              : 'https://via.placeholder.com/300',
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(
-                            color: const Color(0xFFFFF1F2),
-                            child: const Icon(
-                              Icons.pets_rounded,
-                              size: 36,
-                              color: Color(0xFFFDA4AF),
-                            ),
-                          ),
-                        ),
+                        child: (listing.imageUrls.isNotEmpty &&
+                                listing.imageUrls.first.startsWith('assets/'))
+                            ? Image.asset(
+                                listing.imageUrls.first,
+                                fit: BoxFit.cover,
+                              )
+                            : Image.network(
+                                listing.imageUrls.isNotEmpty
+                                    ? listing.imageUrls.first
+                                    : 'https://via.placeholder.com/300',
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Image.asset(
+                                  'assets/images/cat.jpg',
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
                       ),
                     ),
 
-                    // Yuqori chap: Mikronishonlar
+                    // Yuqori chap: Nishonlar
                     Positioned(
                       top: 8,
                       left: 8,
@@ -144,10 +144,10 @@ class _ListingCardState extends State<ListingCard> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 7, vertical: 3),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFDCFCE7),
+                                color: const Color(0xFFE0F2FE),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                  color: const Color(0xFF86EFAC),
+                                  color: const Color(0xFFBAE6FD),
                                   width: 0.9,
                                 ),
                               ),
@@ -159,7 +159,7 @@ class _ListingCardState extends State<ListingCard> {
                                   Text(
                                     'Pasport',
                                     style: TextStyle(
-                                      color: Color(0xFF065F46),
+                                      color: Color(0xFF0369A1),
                                       fontSize: 9.5,
                                       fontWeight: FontWeight.w900,
                                     ),
@@ -181,19 +181,19 @@ class _ListingCardState extends State<ListingCard> {
                           return GestureDetector(
                             onTap: () => provider.toggleFavorite(listing.id),
                             child: Container(
-                              padding: const EdgeInsets.all(5.5),
+                              padding: const EdgeInsets.all(6),
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.white.withValues(alpha: 0.92),
+                                color: Colors.white.withValues(alpha: 0.95),
                                 border: Border.all(
                                   color: isFav
-                                      ? const Color(0xFFFB7185)
+                                      ? const Color(0xFFEF4444)
                                       : const Color(0xFFE2E8F0),
                                   width: 1,
                                 ),
-                                boxShadow: [
+                                boxShadow: const [
                                   BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.1),
+                                    color: Color(0x14000000),
                                     blurRadius: 6,
                                   ),
                                 ],
@@ -201,7 +201,7 @@ class _ListingCardState extends State<ListingCard> {
                               child: Icon(
                                 isFav ? Icons.favorite : Icons.favorite_border,
                                 color: isFav
-                                    ? const Color(0xFFBE123C)
+                                    ? const Color(0xFFEF4444)
                                     : const Color(0xFF94A3B8),
                                 size: 15,
                               ),
@@ -211,7 +211,7 @@ class _ListingCardState extends State<ListingCard> {
                       ),
                     ),
 
-                    // Pastki chap: Zoti nishoni (Och Bardo)
+                    // Pastki chap: Zoti nishoni (Royal Azure Gradient)
                     if (listing.breed.isNotEmpty)
                       Positioned(
                         bottom: 6,
@@ -222,15 +222,14 @@ class _ListingCardState extends State<ListingCard> {
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
                               colors: [
-                                Color(0xFFBE123C),
-                                Color(0xFFFB7185),
+                                Color(0xFF2563EB),
+                                Color(0xFF3B82F6),
                               ],
                             ),
                             borderRadius: BorderRadius.circular(6),
-                            boxShadow: [
+                            boxShadow: const [
                               BoxShadow(
-                                color: const Color(0xFFBE123C)
-                                    .withValues(alpha: 0.35),
+                                color: Color(0x332563EB),
                                 blurRadius: 6,
                               ),
                             ],
@@ -256,7 +255,7 @@ class _ListingCardState extends State<ListingCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Narx va Kelishiladi nishoni (Och Bardo Neon Yozuv)
+                      // Narx va Kelishiladi nishoni
                       Row(
                         children: [
                           Expanded(
@@ -265,35 +264,29 @@ class _ListingCardState extends State<ListingCard> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 14.5,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w900,
-                                color: Color(0xFFBE123C),
+                                color: Color(0xFF2563EB),
                                 letterSpacing: -0.2,
-                                shadows: [
-                                  Shadow(
-                                    color: Color(0xFFFDA4AF),
-                                    blurRadius: 8,
-                                  ),
-                                ],
                               ),
                             ),
                           ),
                           if (listing.isNegotiable)
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 5, vertical: 1.5),
+                                  horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFF1F2),
-                                borderRadius: BorderRadius.circular(5),
+                                color: const Color(0xFFFEF3C7),
+                                borderRadius: BorderRadius.circular(6),
                                 border: Border.all(
-                                  color: const Color(0xFFFECDD3),
-                                  width: 0.6,
+                                  color: const Color(0xFFFDE68A),
+                                  width: 0.7,
                                 ),
                               ),
                               child: const Text(
                                 'Kelishiladi',
                                 style: TextStyle(
-                                  color: Color(0xFFBE123C),
+                                  color: Color(0xFF92400E),
                                   fontSize: 9,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -323,13 +316,13 @@ class _ListingCardState extends State<ListingCard> {
                           if (listing.age.isNotEmpty)
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 5.5, vertical: 2),
+                                  horizontal: 6, vertical: 2),
                               margin: const EdgeInsets.only(right: 5),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFF5F6),
+                                color: const Color(0xFFF1F5F9),
                                 borderRadius: BorderRadius.circular(5),
                                 border: Border.all(
-                                  color: const Color(0xFFFECDD3),
+                                  color: const Color(0xFFE2E8F0),
                                   width: 0.6,
                                 ),
                               ),
@@ -337,7 +330,7 @@ class _ListingCardState extends State<ListingCard> {
                                 listing.age,
                                 style: const TextStyle(
                                   fontSize: 9.5,
-                                  color: Color(0xFFBE123C),
+                                  color: Color(0xFF475569),
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -345,10 +338,14 @@ class _ListingCardState extends State<ListingCard> {
                           if (listing.isVaccinated)
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 5.5, vertical: 2),
+                                  horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFDCFCE7),
+                                color: const Color(0xFFECFDF5),
                                 borderRadius: BorderRadius.circular(5),
+                                border: Border.all(
+                                  color: const Color(0xFFA7F3D0),
+                                  width: 0.6,
+                                ),
                               ),
                               child: const Text(
                                 '✓ Emlangan',
@@ -368,10 +365,10 @@ class _ListingCardState extends State<ListingCard> {
                         children: [
                           const Icon(
                             Icons.location_on_outlined,
-                            size: 12,
-                            color: Color(0xFFBE123C),
+                            size: 13,
+                            color: Color(0xFF2563EB),
                           ),
-                          const SizedBox(width: 2),
+                          const SizedBox(width: 3),
                           Expanded(
                             child: Text(
                               '${listing.regionName.replaceAll(" viloyati", "").replaceAll(" shahri", "")} • ${listing.timeAgo}',
@@ -387,8 +384,8 @@ class _ListingCardState extends State<ListingCard> {
                           if (listing.isVerifiedSeller)
                             const Icon(
                               Icons.verified_rounded,
-                              size: 13,
-                              color: Color(0xFFBE123C),
+                              size: 14,
+                              color: Color(0xFF2563EB),
                             ),
                         ],
                       ),
