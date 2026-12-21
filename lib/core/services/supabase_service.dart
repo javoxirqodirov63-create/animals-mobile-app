@@ -4,13 +4,25 @@ import '../models/listing_model.dart';
 
 class SupabaseService {
   // ==============================================================
-  // O'z loyihangiz ma'lumotlarini supabase.com dan olib bu yerga qo'yasiz:
+  // Build paytida --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
+  // orqali yoki quyidagi konstantalar orqali ulanadi:
   // ==============================================================
-  static const String supabaseUrl = 'https://YOUR_PROJECT_ID.supabase.co';
-  static const String supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
+  static const String _envUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String _envAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  static const String _fallbackUrl = 'https://YOUR_PROJECT_ID.supabase.co';
+  static const String _fallbackAnonKey = 'YOUR_SUPABASE_ANON_KEY';
+
+  static String get supabaseUrl => _envUrl.isNotEmpty ? _envUrl : _fallbackUrl;
+  static String get supabaseAnonKey =>
+      _envAnonKey.isNotEmpty ? _envAnonKey : _fallbackAnonKey;
+
+  static const String listingImagesBucket = 'listing-images';
 
   static bool get isConfigured =>
-      supabaseUrl != 'https://YOUR_PROJECT_ID.supabase.co' &&
+      supabaseUrl.isNotEmpty &&
+      supabaseAnonKey.isNotEmpty &&
+      !supabaseUrl.contains('YOUR_PROJECT_ID') &&
       supabaseAnonKey != 'YOUR_SUPABASE_ANON_KEY';
 
   static Future<void> initialize() async {
@@ -23,6 +35,40 @@ class SupabaseService {
       } catch (e) {
         debugPrint('Supabase initializatsiya xatosi: $e');
       }
+    }
+  }
+
+  // E'lon rasmini Supabase Storage (listing-images) ga yuklash
+  static Future<String?> uploadListingImage({
+    required Uint8List bytes,
+    required String fileExtension,
+  }) async {
+    if (!isConfigured) return null;
+    try {
+      final ext = fileExtension.toLowerCase().replaceAll('.', '');
+      final safeExt = (ext == 'png' || ext == 'webp') ? ext : 'jpg';
+      final contentType = safeExt == 'png'
+          ? 'image/png'
+          : safeExt == 'webp'
+              ? 'image/webp'
+              : 'image/jpeg';
+      final path = 'uploads/${DateTime.now().millisecondsSinceEpoch}.$safeExt';
+
+      await Supabase.instance.client.storage.from(listingImagesBucket).uploadBinary(
+            path,
+            bytes,
+            fileOptions: FileOptions(
+              contentType: contentType,
+              upsert: false,
+            ),
+          );
+
+      return Supabase.instance.client.storage
+          .from(listingImagesBucket)
+          .getPublicUrl(path);
+    } catch (e) {
+      debugPrint('Rasmni yuklashda xatolik: $e');
+      return null;
     }
   }
 
@@ -59,6 +105,15 @@ class SupabaseService {
           createdAt: DateTime.tryParse(item['created_at'] ?? '') ??
               DateTime.now(),
           viewsCount: item['views_count'] as int? ?? 0,
+          breed: item['breed'] ?? '',
+          age: item['age'] ?? '',
+          gender: item['gender'] ?? 'Erkak',
+          isVaccinated: item['is_vaccinated'] ?? true,
+          hasPassport: item['has_passport'] ?? true,
+          isFeatured: item['is_featured'] ?? false,
+          isVerifiedSeller: item['is_verified_seller'] ?? false,
+          sellerRating: (item['seller_rating'] as num?)?.toDouble() ?? 5.0,
+          sellerReviewCount: item['seller_review_count'] as int? ?? 0,
         );
       }).toList();
     } catch (e) {
@@ -71,8 +126,10 @@ class SupabaseService {
   static Future<bool> createListing(Listing listing) async {
     if (!isConfigured) return false;
     try {
+      final currentUser = Supabase.instance.client.auth.currentUser;
       await Supabase.instance.client.from('listings').insert({
         'id': listing.id,
+        if (currentUser != null) 'user_id': currentUser.id,
         'title': listing.title,
         'description': listing.description,
         'price': listing.price,
@@ -87,11 +144,60 @@ class SupabaseService {
         'contact_phone': listing.contactPhone,
         'seller_name': listing.sellerName,
         'image_urls': listing.imageUrls,
+        'breed': listing.breed,
+        'age': listing.age,
+        'gender': listing.gender,
+        'is_vaccinated': listing.isVaccinated,
+        'has_passport': listing.hasPassport,
+        'is_featured': listing.isFeatured,
+        'is_verified_seller': listing.isVerifiedSeller,
+        'seller_rating': listing.sellerRating,
+        'seller_review_count': listing.sellerReviewCount,
         'created_at': listing.createdAt.toIso8601String(),
       });
       return true;
     } catch (e) {
       debugPrint('E\'lonni saqlashda xatolik: $e');
+      return false;
+    }
+  }
+
+  // Mijozlar sharhlarini onlayn bazadan olish
+  static Future<List<Map<String, dynamic>>> fetchReviews() async {
+    if (!isConfigured) return [];
+    try {
+      final response = await Supabase.instance.client
+          .from('customer_reviews')
+          .select()
+          .order('created_at', ascending: false)
+          .limit(30);
+      return List<Map<String, dynamic>>.from(response as List<dynamic>);
+    } catch (e) {
+      debugPrint('Sharhlarni yuklashda xatolik: $e');
+      return [];
+    }
+  }
+
+  // Yangi mijoz sharhini onlayn bazaga yozish
+  static Future<bool> createReview({
+    required String author,
+    required String location,
+    required double rating,
+    required String purchaseTag,
+    required String reviewText,
+  }) async {
+    if (!isConfigured) return false;
+    try {
+      await Supabase.instance.client.from('customer_reviews').insert({
+        'author': author,
+        'location': location,
+        'rating': rating,
+        'purchase_tag': purchaseTag,
+        'review_text': reviewText,
+      });
+      return true;
+    } catch (e) {
+      debugPrint('Sharhni saqlashda xatolik: $e');
       return false;
     }
   }

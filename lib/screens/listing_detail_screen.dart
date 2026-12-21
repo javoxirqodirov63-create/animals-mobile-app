@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/constants/app_colors.dart';
 import '../core/models/listing_model.dart';
 import '../providers/listing_provider.dart';
+import '../widgets/listing_image.dart';
 
 class ListingDetailScreen extends StatefulWidget {
   final Listing listing;
@@ -114,14 +115,9 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                     onPageChanged: (idx) =>
                         setState(() => _selectedImageIndex = idx),
                     itemBuilder: (context, index) {
-                      return Image.network(
-                        images[index],
+                      return ListingImage(
+                        imageUrl: images[index],
                         fit: BoxFit.cover,
-                        errorBuilder: (ctx, err, st) => Container(
-                          color: AppColors.borderLight,
-                          child: const Icon(Icons.pets,
-                              size: 64, color: AppColors.textLight),
-                        ),
                       );
                     },
                   ),

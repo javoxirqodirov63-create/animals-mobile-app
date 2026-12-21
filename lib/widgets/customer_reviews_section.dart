@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/services/supabase_service.dart';
 
 class CustomerReviewItem {
   final String author;
@@ -34,7 +35,7 @@ class CustomerReviewsSection extends StatefulWidget {
 class _CustomerReviewsSectionState extends State<CustomerReviewsSection> {
   final ScrollController _scrollController = ScrollController();
 
-  static const List<CustomerReviewItem> _reviews = [
+  static const List<CustomerReviewItem> _initialReviews = [
     CustomerReviewItem(
       author: 'Jamshidbek Rahimov',
       location: 'Toshkent shahri',
@@ -108,6 +109,53 @@ class _CustomerReviewsSectionState extends State<CustomerReviewsSection> {
       helpfulCount: 45,
     ),
   ];
+
+  late List<CustomerReviewItem> _reviews;
+
+  @override
+  void initState() {
+    super.initState();
+    _reviews = List<CustomerReviewItem>.from(_initialReviews);
+    _loadOnlineReviews();
+  }
+
+  Future<void> _loadOnlineReviews() async {
+    if (!SupabaseService.isConfigured) return;
+    final online = await SupabaseService.fetchReviews();
+    if (online.isEmpty || !mounted) return;
+    final palette = [
+      const Color(0xFF2563EB),
+      const Color(0xFF10B981),
+      const Color(0xFFD97706),
+      const Color(0xFF7C3AED),
+      const Color(0xFF0284C7),
+    ];
+    final loaded = online.asMap().entries.map((entry) {
+      final idx = entry.key;
+      final item = entry.value;
+      final author = (item['author'] ?? 'Foydalanuvchi').toString();
+      final parts = author.trim().split(RegExp(r'\s+'));
+      final initial = parts.length >= 2
+          ? '${parts[0][0]}${parts[1][0]}'.toUpperCase()
+          : author.isNotEmpty
+              ? author.substring(0, author.length >= 2 ? 2 : 1).toUpperCase()
+              : 'AZ';
+      return CustomerReviewItem(
+        author: author,
+        location: (item['location'] ?? 'O\'zbekiston').toString(),
+        initial: initial,
+        avatarColor: palette[idx % palette.length],
+        rating: (item['rating'] as num?)?.toDouble() ?? 5.0,
+        purchaseTag: (item['purchase_tag'] ?? '🐾 Animals-uz mijozi').toString(),
+        reviewText: (item['review_text'] ?? '').toString(),
+        date: 'Yangi',
+        helpfulCount: (item['helpful_count'] as int?) ?? 1,
+      );
+    }).toList();
+    setState(() {
+      _reviews = [...loaded, ..._initialReviews];
+    });
+  }
 
   void _scrollLeft() {
     _scrollController.animateTo(
@@ -263,12 +311,59 @@ class _CustomerReviewsSectionState extends State<CustomerReviewsSection> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {
+                    onPressed: () async {
+                      final rawName = nameCtrl.text.trim();
+                      final reviewText = reviewCtrl.text.trim();
+                      if (reviewText.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Iltimos, fikr-mulohazangizni yozing'),
+                            backgroundColor: Color(0xFFEF4444),
+                          ),
+                        );
+                        return;
+                      }
+                      final parts = rawName.split(',');
+                      final author = parts.first.trim().isNotEmpty
+                          ? parts.first.trim()
+                          : 'Animals-uz mijozi';
+                      final location = parts.length > 1 && parts[1].trim().isNotEmpty
+                          ? parts[1].trim()
+                          : 'O\'zbekiston';
+                      final initial = author.length >= 2
+                          ? author.substring(0, 2).toUpperCase()
+                          : author.toUpperCase();
+
+                      final newItem = CustomerReviewItem(
+                        author: author,
+                        location: location,
+                        initial: initial,
+                        avatarColor: const Color(0xFF2563EB),
+                        rating: selectedRating,
+                        purchaseTag: '🐾 Animals-uz mijozi',
+                        reviewText: reviewText,
+                        date: 'Hozirgina',
+                        helpfulCount: 1,
+                      );
+
+                      setState(() {
+                        _reviews.insert(0, newItem);
+                      });
                       Navigator.pop(ctx);
-                      ScaffoldMessenger.of(context).showSnackBar(
+
+                      await SupabaseService.createReview(
+                        author: author,
+                        location: location,
+                        rating: selectedRating,
+                        purchaseTag: '🐾 Animals-uz mijozi',
+                        reviewText: reviewText,
+                      );
+
+                      if (!mounted) return;
+                      ScaffoldMessenger.of(this.context).showSnackBar(
                         const SnackBar(
                           content: Text(
-                              'Rahmat! Fikringiz tekshirilib tez orada e\'lon qilinadi.'),
+                              'Rahmat! Fikr-mulohazangiz muvaffaqiyatli qo\'shildi.'),
                           backgroundColor: Color(0xFF2563EB),
                         ),
                       );

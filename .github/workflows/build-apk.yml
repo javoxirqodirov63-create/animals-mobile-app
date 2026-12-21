@@ -1,4 +1,4 @@
-name: Animals-uz APK Build
+name: Animals-uz Android Build (APK & AAB)
 
 on:
   push:
@@ -21,17 +21,56 @@ jobs:
       - name: Flutter o'rnatish
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.7'
           channel: 'stable'
 
       - name: Bog'liqliklarni yuklash
         run: flutter pub get
 
-      - name: Android APK faylini yig'ish (Release)
-        run: flutter build apk --release --split-per-abi
+      - name: Release Keystore sozlash (agar GitHub Secrets kiritilgan bo'lsa)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          cat <<EOF > android/key.properties
+          storePassword=$STORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
 
-      - name: APK fayllarni yuklab olishga chiqarish (Artifacts)
+      - name: Testlarni tekshirish
+        run: flutter test
+
+      - name: Android APK faylini yig'ish (Telefonlarda sinash uchun)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          flutter build apk --release --split-per-abi \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+
+      - name: Google Play AAB (App Bundle) faylini yig'ish
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          flutter build appbundle --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+
+      - name: APK fayllarni yuklab olishga chiqarish
         uses: actions/upload-artifact@v4
         with:
           name: Animals-uz-APK
           path: build/app/outputs/flutter-apk/*.apk
+
+      - name: Google Play AAB faylini yuklab olishga chiqarish
+        uses: actions/upload-artifact@v4
+        with:
+          name: Animals-uz-PlayStore-AAB
+          path: build/app/outputs/bundle/release/*.aab

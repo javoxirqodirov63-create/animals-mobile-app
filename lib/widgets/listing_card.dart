@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../core/models/listing_model.dart';
 import '../providers/listing_provider.dart';
 import '../screens/listing_detail_screen.dart';
+import 'listing_image.dart';
 
 class ListingCard extends StatefulWidget {
   final Listing listing;
@@ -84,23 +85,12 @@ class _ListingCardState extends State<ListingCard> {
                       child: SizedBox(
                         height: 136,
                         width: double.infinity,
-                        child: (listing.imageUrls.isNotEmpty &&
-                                listing.imageUrls.first.startsWith('assets/'))
-                            ? Image.asset(
-                                listing.imageUrls.first,
-                                fit: BoxFit.cover,
-                              )
-                            : Image.network(
-                                listing.imageUrls.isNotEmpty
-                                    ? listing.imageUrls.first
-                                    : 'https://via.placeholder.com/300',
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) =>
-                                    Image.asset(
-                                  'assets/images/cat.jpg',
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
+                        child: ListingImage(
+                          imageUrl: listing.imageUrls.isNotEmpty
+                              ? listing.imageUrls.first
+                              : '',
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
 
