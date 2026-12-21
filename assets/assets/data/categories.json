@@ -1,0 +1,81 @@
+[
+  {
+    "id": 1,
+    "slug": "uy-hayvonlari",
+    "name_uz": "Uy hayvonlari",
+    "name_ru": "Домашние питомцы",
+    "icon": "paw",
+    "subcategories": [
+      {"id": 11, "name_uz": "Mushuklar va mushukchalar", "name_ru": "Кошки и котята"},
+      {"id": 12, "name_uz": "Itlar va kuchukchalar", "name_ru": "Собаки и щенки"},
+      {"id": 13, "name_uz": "Dekorativ to'tiqushlar va sayroqi qushlar", "name_ru": "Попугаи и певчие птицы"},
+      {"id": 14, "name_uz": "Akvarium baliqlari", "name_ru": "Аквариумные рыбки"},
+      {"id": 15, "name_uz": "Quyonlar va kemiruvchilar", "name_ru": "Кролики и грызуны"}
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "parrandalar",
+    "name_uz": "Parrandalar",
+    "name_ru": "Птицы",
+    "icon": "bird",
+    "subcategories": [
+      {"id": 21, "name_uz": "Tovuq va jo'jalar", "name_ru": "Куры и цыплята"},
+      {"id": 22, "name_uz": "O'rdak va g'ozlar", "name_ru": "Утки и гуси"},
+      {"id": 23, "name_uz": "Bedana va kurkalar", "name_ru": "Перепела и индейки"},
+      {"id": 24, "name_uz": "Kabutarlar va xonaki qushlar", "name_ru": "Голуби и домашние птицы"}
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "chorvachilik",
+    "name_uz": "Chorva mollari",
+    "name_ru": "Сельскохозяйственные животные",
+    "icon": "cow",
+    "subcategories": [
+      {"id": 31, "name_uz": "Qoramol (buzoq, sigir, buqa)", "name_ru": "Крупный рогатый скот"},
+      {"id": 32, "name_uz": "Qo'y va echkilar", "name_ru": "Овцы и козы"},
+      {"id": 33, "name_uz": "Otlar va tuyalar", "name_ru": "Лошади и верблюды"}
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "hayvonlar-ozuqasi",
+    "name_uz": "Hayvonlar ozuqasi",
+    "name_ru": "Корма и питание",
+    "icon": "food",
+    "subcategories": [
+      {"id": 41, "name_uz": "Quruq va ho'l yemlar (Mushuk & Kuchuk)", "name_ru": "Сухие и влажные корма для кошек и собак"},
+      {"id": 42, "name_uz": "Kombikorm va chorva yemi (Qoramol & Qo'y)", "name_ru": "Комбикорма и гранулы для скота"},
+      {"id": 43, "name_uz": "Don, arpa, makkajo'xori va kepak", "name_ru": "Зерно, ячмень, кукуруза и отруби"},
+      {"id": 44, "name_uz": "Sayroqi qushlar va to'tiqushlar doni", "name_ru": "Зерносмеси для попугаев и птиц"},
+      {"id": 45, "name_uz": "Vitaminlar, qo'shimchalar va minerallar", "name_ru": "Витамины и биодобавки"}
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "veterinar-shifokorlar",
+    "name_uz": "Veterinar shifokorlar",
+    "name_ru": "Ветеринары и клиники",
+    "icon": "doctor",
+    "subcategories": [
+      {"id": 51, "name_uz": "Veterinar ko'rigi & Konsultatsiya", "name_ru": "Осмотр и консультация ветеринара"},
+      {"id": 52, "name_uz": "Uyga chaqiruv & 24/7 Tez tibbiy yordam", "name_ru": "Вызов ветеринара на дом 24/7"},
+      {"id": 53, "name_uz": "Vaksinatsiya (Emlash) & Pasport", "name_ru": "Вакцинация и ветпаспорт"},
+      {"id": 54, "name_uz": "Xirurgiya, sterilizatsiya va davolash", "name_ru": "Хирургия и лечение"},
+      {"id": 55, "name_uz": "Chorva mollari shifokori & Urug'lantirish", "name_ru": "Ветврач для скота и осеменение"}
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "aksessuarlar-va-jihozlar",
+    "name_uz": "Aksessuarlar & Kataklar",
+    "name_ru": "Аксессуары и клетки",
+    "icon": "cage",
+    "subcategories": [
+      {"id": 61, "name_uz": "Qafaslar, kataklar va volyerlar", "name_ru": "Клетки и вольеры"},
+      {"id": 62, "name_uz": "O'yinchoqlar, tasmalar va kiyimlar", "name_ru": "Игрушки, поводки и одежда"},
+      {"id": 63, "name_uz": "Yem va suv idishlari, latoklar", "name_ru": "Миски, поилки и лотки"}
+    ]
+  }
+]
